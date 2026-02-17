@@ -1,0 +1,23 @@
+# ============================================================================
+# Team Alpha CI Pipeline
+# ============================================================================
+# This is ALL a team needs to write. The platform team's reusable workflow
+# handles everything: build, test, caching, artifact upload.
+#
+# Compare this to writing a 90-line workflow from scratch!
+# ============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    uses: vislawath/platform-engineering-lab/.github/workflows/java-ci-reusable.yml@main
+    with:
+      java-version: '17'
+      artifact-name: 'team-alpha-orders-service'
